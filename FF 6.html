@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คำอธิบายตัวแปรแบบจำลอง Fama–French 6-Factor (FF6)</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --head:#0f3d5e; --soft:#f3f6f9; --accent:#1d6fa5; }
+  * { box-sizing: border-box; }
+  body { font-family: "Sarabun", "Segoe UI", Tahoma, sans-serif; color: var(--ink); margin: 0; background: #fff; line-height: 1.6; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+  header { border-bottom: 3px solid var(--head); padding-bottom: 16px; margin-bottom: 24px; }
+  header h1 { margin: 0 0 4px; font-size: 24px; color: var(--head); }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .eq { background: var(--soft); border-left: 4px solid var(--accent); padding: 18px 20px; margin: 20px 0; font-size: 18px; overflow-x: auto; }
+  .eq .note { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  h2 { font-size: 19px; color: var(--head); margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 8px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; vertical-align: top; text-align: left; }
+  th { background: var(--head); color: #fff; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #fafbfc; }
+  td.var { white-space: nowrap; font-weight: 600; color: var(--head); }
+  td.var small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; white-space: normal; }
+  .pos { color: #15803d; font-weight: 600; } .neg { color: #b91c1c; font-weight: 600; } .zero { color: #6b7280; font-weight: 600; }
+  ol.steps li { margin-bottom: 8px; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin-top: 12px; background: #fff; }
+  .ref { font-size: 13px; color: var(--muted); margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 760px) { td.var { white-space: normal; } th, td { padding: 8px; font-size: 13.5px; } }
+  @media print { header, .eq { break-inside: avoid; } tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>คำอธิบายตัวแปรแบบจำลอง Fama–French 6-Factor (FF6)</h1>
+  <p>เอกสารประกอบวาระที่ 7 — การประชุมคณะกรรมการอนุมัติการลงทุน ครั้งที่ 1/2569 · บริษัท หลักทรัพย์ที่ปรึกษาการลงทุน ฟินน์คอร์ป จำกัด</p>
+</header>
+
+<div class="eq">
+$$R_{it} - F_t = a_i + b_i\,Mkt_t + s_i\,SMB_t + h_i\,HML_t + r_i\,RMW_{Ot} + c_i\,CMA_t + m_i\,UMD_t + e_{it}$$
+<div class="note">โดยที่ $i$ หมายถึงสินทรัพย์ (หุ้นหรือกองทุนรวม) ที่พิจารณา และ $t$ หมายถึงงวดเวลา (รายเดือน) — สมการนี้คือการถดถอยอนุกรมเวลา (Time-series Regression) ของผลตอบแทนส่วนเกินของสินทรัพย์บนปัจจัยเสี่ยงเชิงระบบ 6 ปัจจัย</div>
+</div>
+
+<h2>1. ตัวแปรด้านผลตอบแทนและปัจจัยเสี่ยง (Factors)</h2>
+<table>
+<thead><tr><th style="width:16%">ตัวแปร</th><th style="width:24%">คืออะไร</th><th style="width:32%">ได้มาอย่างไร (วิธีสร้าง / ที่มาข้อมูล)</th><th>การตีความ</th></tr></thead>
+<tbody>
+<tr><td class="var">$R_{it} - F_t$<small>Excess Return</small></td>
+<td>ผลตอบแทนส่วนเกินของสินทรัพย์ $i$ ในงวด $t$ โดย $R_{it}$ คือผลตอบแทนรวมของสินทรัพย์ และ $F_t$ คือผลตอบแทนปราศจากความเสี่ยง (Risk-free Rate)</td>
+<td>$R_{it}$ คำนวณจากการเปลี่ยนแปลงราคารวมเงินปันผล (หรือ NAV สำหรับกองทุน) รายเดือน; $F_t$ ใช้อัตราผลตอบแทนตั๋วเงินคลังอายุ 1 เดือน (สหรัฐฯ: 1-month T-bill; ไทย: T-bill หรือพันธบัตร ธปท. อายุสั้น)</td>
+<td>เป็น<strong>ตัวแปรตาม</strong> (Dependent Variable) คือผลตอบแทนที่นักลงทุนได้รับ “เกินกว่า” การถือสินทรัพย์ปลอดความเสี่ยง ซึ่งแบบจำลองพยายามอธิบายว่ามาจากปัจจัยใด</td></tr>
+
+<tr><td class="var">$Mkt_t$<small>Market Factor (Rm − Rf)</small></td>
+<td>ผลตอบแทนส่วนเกินของตลาดโดยรวม</td>
+<td>ผลตอบแทนถ่วงน้ำหนักด้วยมูลค่าตลาด (Value-weighted) ของหุ้นทั้งตลาด หักด้วยอัตราปลอดความเสี่ยง</td>
+<td>ชดเชยความเสี่ยงเชิงระบบของตลาด (Market Risk Premium) หากตลาดปรับขึ้น สินทรัพย์ที่มี $b_i$ สูงจะปรับขึ้นมากกว่า</td></tr>
+
+<tr><td class="var">$SMB_t$<small>Small Minus Big</small></td>
+<td>ปัจจัยขนาดกิจการ: ส่วนต่างผลตอบแทนระหว่างหุ้นขนาดเล็กกับหุ้นขนาดใหญ่</td>
+<td>แบ่งหุ้นตามมูลค่าตลาด (Size) เป็น 2 กลุ่ม (Small/Big) และจับคู่กับการแบ่ง 3 กลุ่มของ B/M, OP และ Inv (2×3 Sorts); SMB = ค่าเฉลี่ยผลตอบแทนพอร์ตหุ้นเล็ก 9 พอร์ต − ค่าเฉลี่ยพอร์ตหุ้นใหญ่ 9 พอร์ต ปรับพอร์ตทุกสิ้นเดือนมิถุนายน</td>
+<td><span class="pos">ค่าบวก</span> = ในงวดนั้นหุ้นเล็กให้ผลตอบแทนดีกว่าหุ้นใหญ่ (Size Premium) สะท้อนการชดเชยความเสี่ยงด้านสภาพคล่องและความเปราะบางของกิจการขนาดเล็ก</td></tr>
+
+<tr><td class="var">$HML_t$<small>High Minus Low</small></td>
+<td>ปัจจัยมูลค่า (Value): ส่วนต่างผลตอบแทนระหว่างหุ้นที่มีอัตราส่วนมูลค่าทางบัญชีต่อมูลค่าตลาด (B/M) สูงกับต่ำ</td>
+<td>แบ่งหุ้นตาม B/M เป็น 3 กลุ่ม (30/40/30) ภายในแต่ละกลุ่มขนาด; HML = ค่าเฉลี่ยพอร์ต High B/M 2 พอร์ต − ค่าเฉลี่ยพอร์ต Low B/M 2 พอร์ต</td>
+<td><span class="pos">ค่าบวก</span> = หุ้นคุณค่า (Value) ชนะหุ้นเติบโต (Growth) ในงวดนั้น สะท้อน Value Premium</td></tr>
+
+<tr><td class="var">$RMW_{Ot}$<small>Robust Minus Weak (Operating Profitability)</small></td>
+<td>ปัจจัยความสามารถในการทำกำไร: ส่วนต่างผลตอบแทนระหว่างบริษัทที่มีกำไรจากการดำเนินงานแข็งแกร่ง (Robust) กับอ่อนแอ (Weak); ตัวห้อย $O$ ระบุว่าใช้ Operating Profitability (ต่างจาก $RMW_C$ ที่ใช้ Cash Profitability)</td>
+<td>Operating Profitability = (รายได้ − ต้นทุนขาย − ค่าใช้จ่ายขายและบริหาร − ดอกเบี้ยจ่าย) ÷ ส่วนของผู้ถือหุ้นตามบัญชี ของปีบัญชีก่อนหน้า แบ่งเป็น 3 กลุ่มภายในแต่ละกลุ่มขนาด; RMW = ค่าเฉลี่ยพอร์ต Robust 2 พอร์ต − ค่าเฉลี่ยพอร์ต Weak 2 พอร์ต</td>
+<td><span class="pos">ค่าบวก</span> = บริษัทกำไรดีให้ผลตอบแทนสูงกว่าบริษัทกำไรอ่อนแอ (Profitability / Quality Premium)</td></tr>
+
+<tr><td class="var">$CMA_t$<small>Conservative Minus Aggressive</small></td>
+<td>ปัจจัยการลงทุนของกิจการ (Investment): ส่วนต่างผลตอบแทนระหว่างบริษัทที่ขยายสินทรัพย์อย่างระมัดระวังกับบริษัทที่ขยายสินทรัพย์เชิงรุก</td>
+<td>Investment = อัตราการเติบโตของสินทรัพย์รวมในปีบัญชีก่อนหน้า แบ่งเป็น 3 กลุ่มภายในแต่ละกลุ่มขนาด; CMA = ค่าเฉลี่ยพอร์ตการลงทุนต่ำ (Conservative) 2 พอร์ต − ค่าเฉลี่ยพอร์ตการลงทุนสูง (Aggressive) 2 พอร์ต</td>
+<td><span class="pos">ค่าบวก</span> = บริษัทที่ลงทุนอย่างระมัดระวังให้ผลตอบแทนดีกว่าบริษัทที่ลงทุนเชิงรุก (Investment Premium) ซึ่งมักสะท้อนการลงทุนเกินตัว (Overinvestment) ของกลุ่มหลัง</td></tr>
+
+<tr><td class="var">$UMD_t$<small>Up Minus Down / Momentum</small></td>
+<td>ปัจจัยโมเมนตัม: ส่วนต่างผลตอบแทนระหว่างหุ้นที่มีผลตอบแทนในอดีตสูง (Winners) กับต่ำ (Losers) — ปัจจัยที่ 6 ที่เพิ่มจากแบบจำลอง 5 ปัจจัย</td>
+<td>จัดอันดับหุ้นตามผลตอบแทนสะสมย้อนหลัง 12 เดือนโดยเว้นเดือนล่าสุด ($t-12$ ถึง $t-2$) แบ่ง 3 กลุ่มภายในแต่ละกลุ่มขนาด; UMD = ค่าเฉลี่ยพอร์ต Winners 2 พอร์ต − ค่าเฉลี่ยพอร์ต Losers 2 พอร์ต ปรับพอร์ตทุกเดือน</td>
+<td><span class="pos">ค่าบวก</span> = หุ้นที่ขึ้นมาก่อนหน้ายังคงขึ้นต่อ (Momentum Premium) สะท้อนพฤติกรรมตอบสนองต่อข่าวสารล่าช้าของนักลงทุน</td></tr>
+</tbody>
+</table>
+
+<h2>2. ค่าสัมประสิทธิ์ (Coefficients / Factor Loadings) ที่ได้จากการประมาณค่าแบบจำลอง</h2>
+<table>
+<thead><tr><th style="width:16%">ตัวแปร</th><th style="width:24%">คืออะไร</th><th style="width:26%">ได้มาอย่างไร</th><th>การตีความ</th></tr></thead>
+<tbody>
+<tr><td class="var">$a_i$<small>Alpha</small></td>
+<td>ค่าคงที่ของสมการ คือผลตอบแทนส่วนเกินเฉลี่ยที่แบบจำลอง 6 ปัจจัย “อธิบายไม่ได้”</td>
+<td>ค่าจุดตัดแกน (Intercept) จากการถดถอยด้วยวิธีกำลังสองน้อยที่สุด (OLS) ของ $R_{it}-F_t$ บนปัจจัยทั้ง 6 โดยใช้ข้อมูลรายเดือนย้อนหลังอย่างน้อย 36–60 เดือน</td>
+<td><span class="pos">$a > 0$</span> และมีนัยสำคัญทางสถิติ (|t| &gt; 2) = สินทรัพย์/ผู้จัดการกองทุนสร้างผลตอบแทนเหนือกว่าการชดเชยความเสี่ยงที่รับไว้<br><span class="zero">$a \approx 0$</span> = ผลตอบแทนอธิบายได้ด้วยความเสี่ยงเชิงระบบทั้งหมด<br><span class="neg">$a < 0$</span> = ทำได้ต่ำกว่าที่ควร (เช่น ค่าธรรมเนียมสูงเกินไป)</td></tr>
+
+<tr><td class="var">$b_i$<small>Market Beta</small></td>
+<td>ความอ่อนไหวของผลตอบแทนสินทรัพย์ต่อผลตอบแทนตลาด</td>
+<td>ค่าสัมประสิทธิ์ของ $Mkt_t$ จาก OLS</td>
+<td>$b = 1$ เคลื่อนไหวตามตลาด; $b > 1$ ผันผวนมากกว่าตลาด (Aggressive); $b < 1$ ผันผวนน้อยกว่าตลาด (Defensive)</td></tr>
+
+<tr><td class="var">$s_i$<small>Size Loading</small></td>
+<td>ความอ่อนไหวต่อปัจจัยขนาด</td>
+<td>ค่าสัมประสิทธิ์ของ $SMB_t$</td>
+<td><span class="pos">$s > 0$</span> เอนเอียงไปทางหุ้นขนาดเล็ก (Small-cap Tilt); <span class="neg">$s < 0$</span> เอนเอียงไปทางหุ้นขนาดใหญ่ (Large-cap Tilt)</td></tr>
+
+<tr><td class="var">$h_i$<small>Value Loading</small></td>
+<td>ความอ่อนไหวต่อปัจจัยมูลค่า</td>
+<td>ค่าสัมประสิทธิ์ของ $HML_t$</td>
+<td><span class="pos">$h > 0$</span> มีลักษณะเป็นหุ้นคุณค่า (Value Tilt); <span class="neg">$h < 0$</span> มีลักษณะเป็นหุ้นเติบโต (Growth Tilt)</td></tr>
+
+<tr><td class="var">$r_i$<small>Profitability Loading</small></td>
+<td>ความอ่อนไหวต่อปัจจัยความสามารถในการทำกำไร</td>
+<td>ค่าสัมประสิทธิ์ของ $RMW_{Ot}$</td>
+<td><span class="pos">$r > 0$</span> เน้นบริษัทกำไรแข็งแกร่ง (Quality Tilt); <span class="neg">$r < 0$</span> เน้นบริษัทกำไรอ่อนแอหรือยังไม่มีกำไร</td></tr>
+
+<tr><td class="var">$c_i$<small>Investment Loading</small></td>
+<td>ความอ่อนไหวต่อปัจจัยการลงทุนของกิจการ</td>
+<td>ค่าสัมประสิทธิ์ของ $CMA_t$</td>
+<td><span class="pos">$c > 0$</span> เน้นบริษัทที่ลงทุนอย่างระมัดระวัง; <span class="neg">$c < 0$</span> เน้นบริษัทที่ขยายสินทรัพย์เชิงรุก</td></tr>
+
+<tr><td class="var">$m_i$<small>Momentum Loading</small></td>
+<td>ความอ่อนไหวต่อปัจจัยโมเมนตัม</td>
+<td>ค่าสัมประสิทธิ์ของ $UMD_t$</td>
+<td><span class="pos">$m > 0$</span> มีพฤติกรรมตามแนวโน้ม (Momentum / Trend-following); <span class="neg">$m < 0$</span> มีพฤติกรรมสวนทาง (Contrarian)</td></tr>
+
+<tr><td class="var">$e_{it}$<small>Residual</small></td>
+<td>ค่าความคลาดเคลื่อน คือผลตอบแทนส่วนที่เหลือซึ่งเป็นความเสี่ยงเฉพาะตัว (Idiosyncratic Risk) ของสินทรัพย์ในงวด $t$</td>
+<td>ส่วนต่างระหว่างผลตอบแทนส่วนเกินจริงกับค่าที่แบบจำลองประมาณได้ในแต่ละงวด มีค่าเฉลี่ยเท่ากับศูนย์</td>
+<td>ค่าเบี่ยงเบนมาตรฐานของ $e$ สูง = มีความเสี่ยงเฉพาะตัวมาก (กระจายความเสี่ยงได้ไม่ดี); ใช้ร่วมกับค่า $R^2$ ของสมการ ซึ่งยิ่งสูงแสดงว่าปัจจัยทั้ง 6 อธิบายผลตอบแทนได้มาก</td></tr>
+</tbody>
+</table>
+
+<h2>3. แนวทางการประมาณค่าและการตีความผลลัพธ์โดยรวม</h2>
+<div class="box">
+<p><strong>การประมาณค่า:</strong> ใช้วิธี OLS กับผลตอบแทนรายเดือนย้อนหลังอย่างน้อย 36 เดือน (หรือ 60 เดือนเมื่อข้อมูลเพียงพอ) สำหรับหลักทรัพย์ต่างประเทศใช้ชุดข้อมูลปัจจัยจาก Kenneth R. French Data Library และสำหรับหลักทรัพย์ไทยสร้างปัจจัยจากข้อมูลตลาดหลักทรัพย์แห่งประเทศไทยด้วยวิธีการเดียวกัน พร้อมระบุช่วงเวลาข้อมูล แหล่งที่มา และค่าสถิติทดสอบ (t-statistic, $R^2$, Adjusted $R^2$) ทุกครั้ง</p>
+<p><strong>ลำดับการตีความ:</strong></p>
+<ol class="steps">
+<li><strong>Alpha ($a_i$) และนัยสำคัญทางสถิติ</strong> — แยกผลตอบแทนที่เกิดจาก “ฝีมือ” ออกจากผลตอบแทนที่เกิดจากการรับความเสี่ยงเชิงระบบ</li>
+<li><strong>เครื่องหมายและขนาดของ Factor Loadings</strong> — ระบุ “สไตล์” ของสินทรัพย์ (เช่น Large-cap Growth Quality หรือ Small-cap Value Momentum) และตรวจสอบความสอดคล้องกับนโยบายการลงทุนที่ประกาศไว้</li>
+<li><strong>ค่า $R^2$</strong> — สัดส่วนของความผันผวนของผลตอบแทนที่อธิบายได้ด้วยปัจจัยเชิงระบบทั้ง 6</li>
+<li><strong>ความเสี่ยงเฉพาะตัว</strong> — จากค่าเบี่ยงเบนมาตรฐานของ Residual ($e_{it}$)</li>
+</ol>
+<p>ผลการวิเคราะห์ให้บรรจุไว้ในองค์ประกอบที่ 2 (ปัจจัยเชิงปริมาณ) และองค์ประกอบที่ 4 (ปัจจัยเสี่ยง) ของ Investment Thesis ตามวาระที่ 5</p>
+</div>
+
+<div class="ref">
+<strong>อ้างอิง:</strong> Fama, E. F., &amp; French, K. R. (2015). A five-factor asset pricing model. <em>Journal of Financial Economics</em>, 116(1), 1–22. · Fama, E. F., &amp; French, K. R. (2018). Choosing factors. <em>Journal of Financial Economics</em>, 128(2), 234–252. · Kenneth R. French Data Library.
+</div>
+</div>
+</body>
+</html>
+
+
+

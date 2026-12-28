@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายชื่อกองทุน Best in class</title>
+<style>
+  body{font-family:"Segoe UI",Tahoma,"Leelawadee UI",sans-serif;color:#222;background:#fff;margin:0;padding:40px 20px}
+  .wrap{max-width:850px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 20px;padding-bottom:8px;border-bottom:3px solid #1f3d7a;color:#000}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .tab{padding:9px 18px;border:1px solid #ccc;border-radius:6px;background:#f7f7f7;color:#222;cursor:pointer;font-size:15px;font-family:inherit}
+  .tab:hover{background:#eef2fa}
+  .tab.active{background:#1f3d7a;color:#fff;border-color:#1f3d7a}
+  #q{width:100%;box-sizing:border-box;padding:12px 14px;font-size:16px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+  #q:focus{outline:none;border-color:#1f3d7a;box-shadow:0 0 0 2px rgba(31,61,122,.15)}
+  #count{font-size:13px;color:#555;margin:14px 0 8px}
+  ol{margin:0;padding-left:40px}
+  li{padding:7px 0;border-bottom:1px solid #ddd;font-size:15px}
+  li b{font-size:20px;color:#111}
+  li span{font-size:15px;color:#666}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title"></h1>
+  <div class="tabs" id="tabs"></div>
+  <input id="q" type="text" placeholder="พิมพ์เพื่อค้นหากองทุน ..." autocomplete="off">
+  <div id="count"></div>
+  <ol id="list"></ol>
+</div>
+
+<script>
+// รูปแบบข้อมูล: "หมวด AIMC | hedge ;; ชื่อกองทุน"
+const TEE = `ASEAN Equity | Domestic (THB) ;; BCAP-AQUANT
+ASEAN Equity | Dynamic hedge ;; KT-ASEAN
+Aggressive Allocation | Domestic (THB) ;; UFIN
+Asia Pacific Ex Japan | Dynamic hedge ;; TASIA
+Asia Pacific Ex Japan | Fully hedged ;; KFHASIA
+Asia Pacific Ex Japan | Unhedged ;; TLFVMR-ASIAX
+China Equity - A Shares | Dynamic hedge ;; SCBASHARES
+Commodities Energy | Dynamic hedge ;; ASP-OIL
+Commodities Precious Metals | Dynamic hedge ;; BCAP-GOLD
+Commodities Precious Metals | Fully hedged ;; UOBSG - H
+Commodities Precious Metals | Unhedged ;; UOBSG
+Conservative Allocation | Domestic (THB) ;; ONE-DELIGHT
+Emerging Market Bond Discretionary F/X Hedge or Unhedge | Dynamic hedge ;; KT-CHINABOND
+Emerging Market | Dynamic hedge ;; TEMxCH
+Emerging Market | Fully hedged ;; SCBEMEQFUND
+Equity General | Domestic (THB) ;; KKP SMART MV
+Equity Large Cap | Domestic (THB) ;; SCBLARGE
+European Equity | Dynamic hedge ;; KF-EUROPE
+European Equity | Fully hedged ;; KF-HEUROPE
+European Equity | Unhedged ;; MEGA10EURO
+Foreign Investment Allocation | Dynamic hedge ;; ES-ULTIMATE GA1
+Foreign Investment Allocation | Fully hedged ;; UST
+Fund of Property Fund - Thai | Domestic (THB) ;; TTHREIT
+Fund of Property fund - Foreign | Dynamic hedge ;; KT-PROPERTY
+Fund of Property fund - Thai and Foreign | Domestic (THB) ;; BCAP-GPROP
+Global Bond Discretionary F/X Hedge or Unhedge | Dynamic hedge ;; ES-APLUS
+Global Bond Discretionary F/X Hedge or Unhedge | Fully hedged ;; UGIS
+Global Bond Discretionary F/X Hedge or Unhedge | Unhedged ;; BCAP-USL
+Global Bond Fully F/X Hedge | Dynamic hedge ;; I-SMART
+Global Bond Fully F/X Hedge | Fully hedged ;; ASP-FFPLUS
+Global Equity - Alternative Energy | Dynamic hedge ;; KT-NEWENERGY
+Global Equity - Consumer Goods and Services | Dynamic hedge ;; SCBTRAVEL
+Global Equity - Infrastructure | Dynamic hedge ;; B-GLOB-INFRA
+Global Equity - Infrastructure | Fully hedged ;; KKP GINFRAEQ-H FUND
+Global Equity - Infrastructure | Unhedged ;; PRINCIPAL GIFUH
+Global Equity Fully FX Risk Hedge | Fully hedged ;; SCBGQUAL
+Global Equity Fully FX Risk Hedge | Fully hedged ;; KKP PGE-H FUND
+Global Equity | Dynamic hedge ;; MGMVOL
+Global Equity | Dynamic hedge ;; X-NUCTECH
+Global Equity | Unhedged ;; K-GPINUH
+Greater China Equity | Dynamic hedge ;; KT-CHINA
+Greater China Equity | Fully hedged ;; KF-GCHINAD
+Greater China Equity | Not stated ;; MEGA10CHINA
+Health Care | Class-level (not identifiable) ;; KT-HEALTHCARE
+Health Care | Dynamic hedge ;; BCARE
+Health Care | Fully hedged ;; SCBGHC
+Health Care | Unhedged ;; K-GHEALTH(UH)
+High Yield Bond | Dynamic hedge ;; SCBUSHY
+High Yield Bond | Fully hedged ;; USDHY
+India Equity | Dynamic hedge ;; FP INDIA
+India Equity | Fully hedged ;; ASP-INDIA
+India Equity | Unhedged ;; KKP INDIA-UH FUND
+Japan Equity | Dynamic hedge ;; ES-JPNAE
+Japan Equity | Fully hedged ;; KF-HJAPAND
+Long Term General Bond | Domestic (THB) ;; K-FIXED
+Mid Term General Bond | Domestic (THB) ;; ONE-DI
+Mid Term Government Bond | Domestic (THB) ;; KTILF
+Moderate Allocation | Domestic (THB) ;; B-INCOME
+Other Global Sector Equity | Class-level (not identifiable) ;; KT-ENERGY
+Other Global Sector Equity | Dynamic hedge ;; ES-GLOBALENERGY
+Other Global Sector Equity | Fully hedged ;; SCBEV
+SET 50 Index Fund | Domestic (THB) ;; KT-SET50
+Short Term General Bond | Domestic (THB) ;; KFSPLUS
+Short Term Government Bond | Domestic (THB) ;; B-TNTV
+Technology Equity | Class-level (not identifiable) ;; KT-TECHNOLOGY
+Technology Equity | Dynamic hedge ;; B-INNOTECH
+Technology Equity | Fully hedged ;; KFCYBER
+Technology Equity | Unhedged ;; MEGA10AI
+US Equity | Dynamic hedge ;; M-JEPI-H
+US Equity | Fully hedged ;; KF-HSMUS
+US Equity | Not stated ;; MEGA10
+US Equity | Unhedged ;; M-JEPI-UH
+Vietnam Equity | Dynamic hedge ;; TVIETNAM`;
+
+const MOND = `ASEAN Equity | Dynamic hedge ;; ES-INDONESIA
+Asia Pacific Ex Japan | Dynamic hedge ;; TASIA
+Asia Pacific Ex Japan | Fully hedged ;; KFHASIA
+Asia Pacific Ex Japan | Unhedged ;; ES-ALOVE-UH
+China Equity - A Shares | Dynamic hedge ;; SCBASHARES
+Emerging Market | Dynamic hedge ;; ASP-BIC
+European Equity | Dynamic hedge ;; KF-EUROPE
+European Equity | Fully hedged ;; KF-HEUROPE
+Global Equity - Alternative Energy | Dynamic hedge ;; ES-GGREEN
+Global Equity - Consumer Goods and Services | Dynamic hedge ;; TBRAND
+Global Equity - Infrastructure | Dynamic hedge ;; B-GLOB-INFRA
+Global Equity - Infrastructure | Fully hedged ;; KKP GINFRAEQ-H FUND
+Global Equity - Infrastructure | Unhedged ;; PRINCIPAL GIFUH
+Global Equity Fully FX Risk Hedge | Fully hedged ;; KKP PGE-H FUND
+Global Equity | Dynamic hedge ;; X-NUCTECH
+Global Equity | Dynamic hedge ;; MGMVOL
+Global Equity | Unhedged ;; K-GPINUH
+Greater China Equity | Dynamic hedge ;; KT-CHINA
+Health Care | Dynamic hedge ;; BCARE
+Health Care | Fully hedged ;; SCBGHC
+India Equity | Dynamic hedge ;; SCBINDEQ
+Japan Equity | Dynamic hedge ;; ES-JPNAE
+Long Term General Bond | Domestic (THB) ;; K-FIXED
+Mid Term General Bond | Domestic (THB) ;; BCAP-MFIX
+Other Global Sector Equity | Dynamic hedge ;; KT-MINING
+Short Term General Bond | Domestic (THB) ;; ONE-FAR
+Short Term Government Bond | Domestic (THB) ;; TBOND1Y
+Technology Equity | Dynamic hedge ;; KT-EUROTECH
+Technology Equity | Fully hedged ;; KKP TECH-H FUND
+US Equity | Dynamic hedge ;; SCBUSFOCUS
+US Equity | Fully hedged ;; KKP NDQ100-H FUND
+US Equity | Unhedged ;; M-JEPI-UH
+Fund of Property Fund - Foreign | Dynamic hedge ;; KT-PROPERTY
+Money Market Government | Domestic (THB) ;; LHTREASURY`;
+
+const RESIDUAL = `T ;; ASEAN Equity | Domestic (THB) ;; BCAP-AQUANT
+T ;; Aggressive Allocation | Domestic (THB) ;; UFIN
+T ;; Commodities Energy | Dynamic hedge ;; ASP-OIL
+T ;; Commodities Precious Metals | Dynamic hedge ;; BCAP-GOLD
+T ;; Commodities Precious Metals | Fully hedged ;; UOBSG - H
+T ;; Commodities Precious Metals | Unhedged ;; UOBSG
+T ;; Conservative Allocation | Domestic (THB) ;; ONE-DELIGHT
+T ;; Emerging Market Bond Discretionary F/X Hedge or Unhedge | Dynamic hedge ;; KT-CHINABOND
+T ;; Emerging Market | Fully hedged ;; SCBEMEQFUND
+T ;; Equity General | Domestic (THB) ;; KKP SMART MV
+T ;; Equity Large Cap | Domestic (THB) ;; SCBLARGE
+T ;; European Equity | Unhedged ;; MEGA10EURO
+T ;; Foreign Investment Allocation | Dynamic hedge ;; ES-ULTIMATE GA1
+T ;; Foreign Investment Allocation | Fully hedged ;; UST
+T ;; Fund of Property Fund - Thai | Domestic (THB) ;; TTHREIT
+T ;; Fund of Property fund - Thai and Foreign | Domestic (THB) ;; BCAP-GPROP
+T ;; Global Bond Discretionary F/X Hedge or Unhedge | Dynamic hedge ;; ES-APLUS
+T ;; Global Bond Discretionary F/X Hedge or Unhedge | Fully hedged ;; UGIS
+T ;; Global Bond Discretionary F/X Hedge or Unhedge | Unhedged ;; BCAP-USL
+T ;; Global Bond Fully F/X Hedge | Dynamic hedge ;; I-SMART
+T ;; Global Bond Fully F/X Hedge | Fully hedged ;; ASP-FFPLUS
+T ;; Greater China Equity | Fully hedged ;; KF-GCHINAD
+T ;; Greater China Equity | Not stated ;; MEGA10CHINA
+T ;; Health Care | Class-level (not identifiable) ;; KT-HEALTHCARE
+T ;; Health Care | Unhedged ;; K-GHEALTH(UH)
+T ;; High Yield Bond | Dynamic hedge ;; SCBUSHY
+T ;; High Yield Bond | Fully hedged ;; USDHY
+T ;; India Equity | Fully hedged ;; ASP-INDIA
+T ;; India Equity | Unhedged ;; KKP INDIA-UH FUND
+T ;; Japan Equity | Fully hedged ;; KF-HJAPAND
+T ;; Mid Term Government Bond | Domestic (THB) ;; KTILF
+T ;; Moderate Allocation | Domestic (THB) ;; B-INCOME
+T ;; Other Global Sector Equity | Class-level (not identifiable) ;; KT-ENERGY
+T ;; Other Global Sector Equity | Fully hedged ;; SCBEV
+T ;; SET 50 Index Fund | Domestic (THB) ;; KT-SET50
+T ;; Technology Equity | Class-level (not identifiable) ;; KT-TECHNOLOGY
+T ;; Technology Equity | Unhedged ;; MEGA10AI
+T ;; US Equity | Not stated ;; MEGA10
+T ;; Vietnam Equity | Dynamic hedge ;; TVIETNAM
+M ;; Money Market Government | Domestic (THB) ;; LHTREASURY`;
+
+const PASSIVE = `ASEAN Equity | Dynamic hedge ;; ONE-STOXXASEANETF
+ASEAN Equity | Fully hedged ;; SCBINDO
+Asia Pacific Ex Japan | Dynamic hedge ;; K-ASIAX
+Asia Pacific Ex Japan | Fully hedged ;; SCBAXJ
+China Equity - A Shares | Dynamic hedge ;; K-CHX
+China Equity - A Shares | Fully hedged ;; SCBCHAFUND
+China Equity - A Shares | Unhedged ;; ES-CHEQ
+Commodities Energy | Dynamic hedge ;; ASP-OIL
+Commodities Energy | Fully hedged ;; SCBOILFUND
+Commodities Precious Metals | Dynamic hedge ;; BGOLD
+Commodities Precious Metals | Fully hedged ;; SCBGOLDHFUND
+Commodities Precious Metals | Unhedged ;; SCBGOLDFUND
+Conservative Allocation | Domestic (THB) ;; SCBSMART2FUND
+Emerging Market | Dynamic hedge ;; TISCOGEM
+Emerging Market | Fully hedged ;; KKP EMXCN-H FUND
+Emerging Market | Unhedged ;; ES-EMEQ
+Energy | Domestic (THB) ;; PRINCIPAL EPIF
+Equity General | Domestic (THB) ;; KKP SMART MV
+Equity Large Cap | Domestic (THB) ;; K-BANKING
+European Equity | Dynamic hedge ;; K-EUX
+European Equity | Fully hedged ;; SCBEUEQFUND
+European Equity | Unhedged ;; B-EUPASSIVE
+Fund of Property fund - Foreign | Dynamic hedge ;; TUSREIT
+Fund of Property fund - Foreign | Fully hedged ;; ASP-EUPROP
+Global Bond Discretionary F/X Hedge or Unhedge | Dynamic hedge ;; TUSFIX
+Global Equity - Alternative Energy | Dynamic hedge ;; TCHNEWENGY
+Global Equity - Consumer Goods and Services | Dynamic hedge ;; TISCOGC
+Global Equity Fully FX Risk Hedge | Fully hedged ;; SCBGQUAL
+Global Equity | Class-level (not identifiable) ;; KT-GEQ
+Global Equity | Dynamic hedge ;; ES-WDEQ
+Global Equity | Unhedged ;; TGQUALITY-UH
+Greater China Equity | Dynamic hedge ;; KT-CHINA
+Greater China Equity | Fully hedged ;; SCBCEHFUND
+Greater China Equity | Fully hedged ;; KF-GCHINAD
+Health Care | Dynamic hedge ;; ES-HEALTHCARE
+India Equity | Dynamic hedge ;; TISCOIN
+Japan Equity | Dynamic hedge ;; K-JPX
+Japan Equity | Fully hedged ;; KFJPINDX
+Japan Equity | Unhedged ;; B-JPPASSIVE
+Long Term General Bond | Domestic (THB) ;; K-FIXED
+Moderate Allocation | Domestic (THB) ;; SCBSMART3FUND
+Other Global Sector Equity | Dynamic hedge ;; TUSENGY
+Other Global Sector equity | Fully hedged ;; UBOT
+SET 50 Index Fund | Domestic (THB) ;; KT-SET50
+Technology Equity | Dynamic hedge ;; TISCOAI
+Technology Equity | Unhedged ;; KKP TECH-UH FUND
+US Equity | Class-level (not identifiable) ;; KT-S&P500
+US Equity | Dynamic hedge ;; K-US500X
+US Equity | Fully hedged ;; KKP US500-H FUND
+US Equity | Unhedged ;; KKP EWUS500-UH FUND`;
+
+// ---------- แปลงข้อมูล ----------
+const NAME_T = "Fynn moderate model (Active)";
+const NAME_M = "Fynn alpha model (Active)";
+const NAME_R = "Residual of Fynn Model";
+const NAME_P = "Fynn moderate model (Passive)";
+const BOC = "Best of class";
+
+function parse(text, withSrc) {
+  return text.split("\n").map(line => {
+    const p = line.split(" ;; ");
+    if (withSrc) {
+      const from = p[0] === "T" ? NAME_T : NAME_M;
+      return { fund: p[2], desc: p[1] + " · พบเฉพาะใน " + from };
+    }
+    return { fund: p[1], desc: p[0] + " · " + BOC };
+  });
+}
+
+const D = {};
+D[NAME_T] = parse(TEE, false);
+D[NAME_M] = parse(MOND, false);
+D[NAME_R] = parse(RESIDUAL, true);
+D[NAME_P] = parse(PASSIVE, false);
+
+const tabsEl = document.getElementById("tabs");
+const listEl = document.getElementById("list");
+const countEl = document.getElementById("count");
+const titleEl = document.getElementById("title");
+const q = document.getElementById("q");
+let current = NAME_T;
+
+Object.keys(D).forEach(k => {
+  const b = document.createElement("button");
+  b.className = "tab"; b.textContent = k; b.dataset.key = k;
+  b.onclick = () => { current = k; q.value = ""; render(); };
+  tabsEl.appendChild(b);
+});
+
+function render() {
+  const items = D[current], kw = q.value.trim().toLowerCase();
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.key === current));
+  titleEl.textContent = current;
+  const f = items.filter(i => (i.fund + " " + i.desc).toLowerCase().includes(kw));
+  listEl.innerHTML = "";
+  f.forEach(i => {
+    const li = document.createElement("li");
+    const b = document.createElement("b"); b.textContent = i.fund;
+    const s = document.createElement("span"); s.textContent = " (" + i.desc + ")";
+    li.appendChild(b); li.appendChild(s); listEl.appendChild(li);
+  });
+  countEl.textContent = "แสดง " + f.length + " จาก " + items.length + " รายการ";
+}
+q.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>รายชื่อ DR (Depositary Receipt)</title>
+<style>
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #222; margin: 0; background: #fff; }
+  .wrap { max-width: 850px; margin: 40px auto; padding: 0 16px; }
+  h1 { font-size: 22px; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 3px solid #1F4E8C; }
+  input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 10px 12px; margin: 20px 0 10px; border: 1px solid #bbb; border-radius: 4px; }
+  ol { margin: 0; padding-left: 40px; }
+  li { padding: 6px 0; border-bottom: 1px solid #e3e3e3; font-size: 15px; }
+  li b { font-weight: 600; }
+  li span { color: #777; font-size: 13px; }
+  .count { color: #777; font-size: 13px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>รายชื่อ DR (Depositary Receipt Universe)</h1>
+  <input type="text" id="q" placeholder="พิมพ์เพื่อค้นหา DR ..." onkeyup="filter()">
+  <div class="count" id="count"></div>
+  <ol id="list">
+<li><b>AAOI03</b> <span>(Depositary Receipt on AAOI Issued by PI)</span></li>
+<li><b>AAOI23</b> <span>(Depositary Receipt on AAOI Issued by INVX)</span></li>
+<li><b>AAPL01</b> <span>(Depositary Receipt on AAPL Issued by BLS)</span></li>
+<li><b>AAPL03</b> <span>(Depositary Receipt on AAPL Issued by PI)</span></li>
+<li><b>AAPL19</b> <span>(Depositary Receipt on AAPL Issued by YUANTA)</span></li>
+<li><b>AAPL80</b> <span>(Depositary Receipt on AAPL Issued by KTB)</span></li>
+<li><b>ABBV19</b> <span>(Depositary Receipt on ABBV Issued by YUANTA)</span></li>
+<li><b>ABBV80</b> <span>(Depositary Receipt on ABBV Issued by KTB)</span></li>
+<li><b>ABNB06</b> <span>(Depositary Receipt on ABNB Issued by KKPS)</span></li>
+<li><b>ADBE03</b> <span>(Depositary Receipt on ADBE Issued by PI)</span></li>
+<li><b>ADBE06</b> <span>(Depositary Receipt on ADBE Issued by KKPS)</span></li>
+<li><b>ADVANT19</b> <span>(Depositary Receipt on ADVANT Issued by YUANTA)</span></li>
+<li><b>ADVANT23</b> <span>(Depositary Receipt on ADVANT Issued by INVX)</span></li>
+<li><b>ADVANT80</b> <span>(Depositary Receipt on ADVANT Issued by KTB)</span></li>
+<li><b>AFRM03</b> <span>(Depositary Receipt on AFRM Issued by PI)</span></li>
+<li><b>AIA06</b> <span>(Depositary Receipt on AIA Issued by KKPS)</span></li>
+<li><b>AIA19</b> <span>(Depositary Receipt on AIA Issued by YUANTA)</span></li>
+<li><b>AIA23</b> <span>(Depositary Receipt on AIA Issued by INVX)</span></li>
+<li><b>AIRBUS80</b> <span>(Depositary Receipt on AIRBUS Issued by KTB)</span></li>
+<li><b>AJINO23</b> <span>(Depositary Receipt on AJINO Issued by INVX)</span></li>
+<li><b>AJINO80</b> <span>(Depositary Receipt on AJINO Issued by KTB)</span></li>
+<li><b>ALAB01</b> <span>(Depositary Receipt on ALAB Issued by BLS)</span></li>
+<li><b>ALAB23</b> <span>(Depositary Receipt on ALAB Issued by INVX)</span></li>
+<li><b>AMAT01</b> <span>(Depositary Receipt on AMAT Issued by BLS)</span></li>
+<li><b>AMAT19</b> <span>(Depositary Receipt on AMAT Issued by YUANTA)</span></li>
+<li><b>AMAT23</b> <span>(Depositary Receipt on AMAT Issued by INVX)</span></li>
+<li><b>AMAT80</b> <span>(Depositary Receipt on AMAT Issued by KTB)</span></li>
+<li><b>AMD03</b> <span>(Depositary Receipt on AMD Issued by PI)</span></li>
+<li><b>AMD23</b> <span>(Depositary Receipt on AMD Issued by INVX)</span></li>
+<li><b>AMD80</b> <span>(Depositary Receipt on AMD Issued by KTB)</span></li>
+<li><b>AMEC80</b> <span>(Depositary Receipt on AMEC Issued by KTB)</span></li>
+<li><b>AMGN06</b> <span>(Depositary Receipt on AMGN Issued by KKPS)</span></li>
+<li><b>AMKR03</b> <span>(Depositary Receipt on AMKR Issued by PI)</span></li>
+<li><b>AMKR23</b> <span>(Depositary Receipt on AMKR Issued by INVX)</span></li>
+<li><b>AMPX03</b> <span>(Depositary Receipt on AMPX Issued by PI)</span></li>
+<li><b>AMZN01</b> <span>(Depositary Receipt on AMZN Issued by BLS)</span></li>
+<li><b>AMZN03</b> <span>(Depositary Receipt on AMZN Issued by PI)</span></li>
+<li><b>AMZN06</b> <span>(Depositary Receipt on AMZN Issued by KKPS)</span></li>
+<li><b>AMZN19</b> <span>(Depositary Receipt on AMZN Issued by YUANTA)</span></li>
+<li><b>AMZN23</b> <span>(Depositary Receipt on AMZN Issued by INVX)</span></li>
+<li><b>AMZN80</b> <span>(Depositary Receipt on AMZN Issued by KTB)</span></li>
+<li><b>ANET23</b> <span>(Depositary Receipt on ANET Issued by INVX)</span></li>
+<li><b>ANET80</b> <span>(Depositary Receipt on ANET Issued by KTB)</span></li>
+<li><b>ANTA13</b> <span>(Depositary Receipt on ANTA Issued by KGI)</span></li>
+<li><b>ANTA23</b> <span>(Depositary Receipt on ANTA Issued by INVX)</span></li>
+<li><b>APLD03</b> <span>(Depositary Receipt on APLD Issued by PI)</span></li>
+<li><b>APPL03</b> <span>(Depositary Receipt on APPL Issued by PI)</span></li>
+<li><b>ASEMI23</b> <span>(Depositary Receipt on ASEMI ETF Issued by INVX)</span></li>
+<li><b>ASEMI24</b> <span>(Depositary Receipt on ASEMI ETF Issued by FSS)</span></li>
+<li><b>ASICS23</b> <span>(Depositary Receipt on ASICS Issued by INVX)</span></li>
+<li><b>ASML01</b> <span>(Depositary Receipt on ASML Issued by BLS)</span></li>
+<li><b>ASTS01</b> <span>(Depositary Receipt on ASTS Issued by BLS)</span></li>
+<li><b>ASTS03</b> <span>(Depositary Receipt on ASTS Issued by PI)</span></li>
+<li><b>ASTS23</b> <span>(Depositary Receipt on ASTS Issued by INVX)</span></li>
+<li><b>AVGO23</b> <span>(Depositary Receipt on AVGO Issued by INVX)</span></li>
+<li><b>AVGO80</b> <span>(Depositary Receipt on AVGO Issued by KTB)</span></li>
+<li><b>AXP06</b> <span>(Depositary Receipt on AXP Issued by KKPS)</span></li>
+<li><b>BABA01</b> <span>(Depositary Receipt on BABA Issued by BLS)</span></li>
+<li><b>BABA06</b> <span>(Depositary Receipt on BABA Issued by KKPS)</span></li>
+<li><b>BABA11</b> <span>(Depositary Receipt on BABA Issued by KS)</span></li>
+<li><b>BABA13</b> <span>(Depositary Receipt on BABA Issued by KGI)</span></li>
+<li><b>BABA19</b> <span>(Depositary Receipt on BABA Issued by YUANTA)</span></li>
+<li><b>BABA23</b> <span>(Depositary Receipt on BABA Issued by INVX)</span></li>
+<li><b>BABA80</b> <span>(Depositary Receipt on BABA Issued by KTB)</span></li>
+<li><b>BAC03</b> <span>(Depositary Receipt on BAC Issued by PI)</span></li>
+<li><b>BDX06</b> <span>(Depositary Receipt on BDX Issued by KKPS)</span></li>
+<li><b>BE03</b> <span>(Depositary Receipt on BE Issued by PI)</span></li>
+<li><b>BE80</b> <span>(Depositary Receipt on BE Issued by KTB)</span></li>
+<li><b>BIDU01</b> <span>(Depositary Receipt on BIDU Issued by BLS)</span></li>
+<li><b>BIDU06</b> <span>(Depositary Receipt on BIDU Issued by KKPS)</span></li>
+<li><b>BIDU23</b> <span>(Depositary Receipt on BIDU Issued by INVX)</span></li>
+<li><b>BIDU80</b> <span>(Depositary Receipt on BIDU Issued by KTB)</span></li>
+<li><b>BILIBILI01</b> <span>(Depositary Receipt on BILIBI Issued by BLS)</span></li>
+<li><b>BIREN23</b> <span>(Depositary Receipt on BIREN Issued by INVX)</span></li>
+<li><b>BKNG03</b> <span>(Depositary Receipt on BKNG Issued by PI)</span></li>
+<li><b>BKNG80</b> <span>(Depositary Receipt on BKNG Issued by KTB)</span></li>
+<li><b>BKSY03</b> <span>(Depositary Receipt on BKSY Issued by PI)</span></li>
+<li><b>BLK06</b> <span>(Depositary Receipt on BLK Issued by KKPS)</span></li>
+<li><b>BOEING80</b> <span>(Depositary Receipt on BOEING Issued by KTB)</span></li>
+<li><b>BONDAS19</b> <span>(Depositary Receipt on BONDAS ETF Issued by YUANTA)</span></li>
+<li><b>BONDUS01</b> <span>(Depositary Receipt on BONDUS ETF Issued by BLS)</span></li>
+<li><b>BRKB23</b> <span>(Depositary Receipt on BRKB Issued by INVX)</span></li>
+<li><b>BRKB80</b> <span>(Depositary Receipt on BRKB Issued by KTB)</span></li>
+<li><b>BYDCOM01</b> <span>(Depositary Receipt on BYDCOM Issued by BLS)</span></li>
+<li><b>BYDCOM80</b> <span>(Depositary Receipt on BYDCOM Issued by KTB)</span></li>
+<li><b>CAMBRI80</b> <span>(Depositary Receipt on CAMBRI Issued by KTB)</span></li>
+<li><b>CAT19</b> <span>(Depositary Receipt on CAT Issued by YUANTA)</span></li>
+<li><b>CAT80</b> <span>(Depositary Receipt on CAT Issued by KTB)</span></li>
+<li><b>CATL01</b> <span>(Depositary Receipt on CATL Issued by BLS)</span></li>
+<li><b>CATL23</b> <span>(Depositary Receipt on CATL Issued by INVX)</span></li>
+<li><b>CATL80</b> <span>(Depositary Receipt on CATL Issued by KTB)</span></li>
+<li><b>CBRS03</b> <span>(Depositary Receipt on CBRS Issued by PI)</span></li>
+<li><b>CBRS80</b> <span>(Depositary Receipt on CBRS Issued by KTB)</span></li>
+<li><b>CCJ23</b> <span>(Depositary Receipt on CCJ Issued by INVX)</span></li>
+<li><b>CDNS23</b> <span>(Depositary Receipt on CDNS Issued by INVX)</span></li>
+<li><b>CEG23</b> <span>(Depositary Receipt on CEG Issued by INVX)</span></li>
+<li><b>CH30080</b> <span>(Depositary Receipt on E FUND CSI 300 ETF Issued by KTB)</span></li>
+<li><b>CHAI80</b> <span>(Depositary Receipt on E FUND CSI AI ETF Issued by KTB)</span></li>
+<li><b>CHHONGQ19</b> <span>(Depositary Receipt on CHHONGQ Issued by YUANTA)</span></li>
+<li><b>CHMOBILE19</b> <span>(Depositary Receipt on CHMOBILE Issued by YUANTA)</span></li>
+<li><b>CHMOBILE23</b> <span>(Depositary Receipt on CHMOBILE Issued by INVX)</span></li>
+<li><b>CHNEXT80</b> <span>(Depositary Receipt on E FUND CHINEXT ETF Issued by KTB)</span></li>
+<li><b>CHNXT5023</b> <span>(Depositary Receipt on CHNXT50 ETF Issued by INVX)</span></li>
+<li><b>CHSTAR5080</b> <span>(Depositary Receipt on E FUND STAR50 ETF Issued by KTB)</span></li>
+<li><b>CIEN03</b> <span>(Depositary Receipt on CIEN Issued by PI)</span></li>
+<li><b>CMBANK23</b> <span>(Depositary Receipt on CMBANK Issued by INVX)</span></li>
+<li><b>CME03</b> <span>(Depositary Receipt on CME Issued by PI)</span></li>
+<li><b>CN01</b> <span>(Depositary Receipt on CAM CSI300 ETF Issued by BLS)</span></li>
+<li><b>CN23</b> <span>(Depositary Receipt on CN CSI300 ETF Issued by INVX)</span></li>
+<li><b>CNBIO24</b> <span>(Depositary Receipt on CNBIO ETF Issued by FSS)</span></li>
+<li><b>CNEV24</b> <span>(Depositary Receipt on CNEV ETF Issued by FSS)</span></li>
+<li><b>CNRE80</b> <span>(Depositary Receipt on CNRE Issued by KTB)</span></li>
+<li><b>CNROBOAI23</b> <span>(Depositary Receipt on CNROBOAI ETF Issued by INVX)</span></li>
+<li><b>CNSEMI23</b> <span>(Depositary Receipt on CNSEMI ETF Issued by INVX)</span></li>
+<li><b>CNSTAR5023</b> <span>(Depositary Receipt on CNSTAR50 ETF Issued by INVX)</span></li>
+<li><b>CNTECH01</b> <span>(Depositary Receipt on CAM HSTECH ETF Issued by BLS)</span></li>
+<li><b>COHR23</b> <span>(Depositary Receipt on COHR Issued by INVX)</span></li>
+<li><b>COHR80</b> <span>(Depositary Receipt on COHR Issued by KTB)</span></li>
+<li><b>COIN01</b> <span>(Depositary Receipt on COIN Issued by BLS)</span></li>
+<li><b>COIN23</b> <span>(Depositary Receipt on COIN Issued by INVX)</span></li>
+<li><b>COIN80</b> <span>(Depositary Receipt on COIN Issued by KTB)</span></li>
+<li><b>COSTCO19</b> <span>(Depositary Receipt on COSTCO Issued by YUANTA)</span></li>
+<li><b>COSTCO80</b> <span>(Depositary Receipt on COSTCO Issued by KTB)</span></li>
+<li><b>CRDO23</b> <span>(Depositary Receipt on CRDO Issued by INVX)</span></li>
+<li><b>CRDO80</b> <span>(Depositary Receipt on CRDO Issued by KTB)</span></li>
+<li><b>CRM01</b> <span>(Depositary Receipt on CRM Issued by BLS)</span></li>
+<li><b>CRM06</b> <span>(Depositary Receipt on CRM Issued by KKPS)</span></li>
+<li><b>CRM80</b> <span>(Depositary Receipt on CRM Issued by KTB)</span></li>
+<li><b>CRSP03</b> <span>(Depositary Receipt on CRSP Issued by PI)</span></li>
+<li><b>CRWD06</b> <span>(Depositary Receipt on CRWD Issued by KKPS)</span></li>
+<li><b>CRWD80</b> <span>(Depositary Receipt on CRWD Issued by KTB)</span></li>
+<li><b>CRWV03</b> <span>(Depositary Receipt on CRWV Issued by PI)</span></li>
+<li><b>CRWV23</b> <span>(Depositary Receipt on CRWV Issued by INVX)</span></li>
+<li><b>CSCO06</b> <span>(Depositary Receipt on CSCO Issued by KKPS)</span></li>
+<li><b>CYPC80</b> <span>(Depositary Receipt on CYPC Issued by KTB)</span></li>
+<li><b>DASH03</b> <span>(Depositary Receipt on DASH Issued by PI)</span></li>
+<li><b>DBO80</b> <span>(Depositary Receipt on INVESCO DB OIL ETF Issued by KTB)</span></li>
+<li><b>DBS19</b> <span>(Depositary Receipt on DBS Issued by YUANTA)</span></li>
+<li><b>DDOG19</b> <span>(Depositary Receipt on DDOG Issued by YUANTA)</span></li>
+<li><b>DEAM19</b> <span>(Depositary Receipt on DEAM ETF Issued by YUANTA)</span></li>
+<li><b>DELL19</b> <span>(Depositary Receipt on DELL Issued by YUANTA)</span></li>
+<li><b>DELL23</b> <span>(Depositary Receipt on DELL Issued by INVX)</span></li>
+<li><b>DELL80</b> <span>(Depositary Receipt on DELL Issued by KTB)</span></li>
+<li><b>DEYE80</b> <span>(Depositary Receipt on DEYE Issued by KTB)</span></li>
+<li><b>DISCO24</b> <span>(Depositary Receipt on DISCO Issued by FSS)</span></li>
+<li><b>DISCO80</b> <span>(Depositary Receipt on DISCO Issued by KTB)</span></li>
+<li><b>DISNEY19</b> <span>(Depositary Receipt on DISNEY Issued by YUANTA)</span></li>
+<li><b>DOLLARG80</b> <span>(Depositary Receipt on DOLLARG Issued by KTB)</span></li>
+<li><b>DUOL06</b> <span>(Depositary Receipt on DUOL Issued by KKPS)</span></li>
+<li><b>E1VFVN3001</b> <span>(Depositary Receipt on DCVFMVN30 ETF Issued by BLS)</span></li>
+<li><b>EOSE03</b> <span>(Depositary Receipt on EOSE Issued by PI)</span></li>
+<li><b>EOSE23</b> <span>(Depositary Receipt on EOSE Issued by INVX)</span></li>
+<li><b>ESTEE80</b> <span>(Depositary Receipt on ESTEE Issued by KTB)</span></li>
+<li><b>ETN03</b> <span>(Depositary Receipt on ETN Issued by PI)</span></li>
+<li><b>ETN23</b> <span>(Depositary Receipt on ETN Issued by INVX)</span></li>
+<li><b>EXPE06</b> <span>(Depositary Receipt on EXPE Issued by KKPS)</span></li>
+<li><b>FABRINET03</b> <span>(Depositary Receipt on FABRINET Issued by PI)</span></li>
+<li><b>FABRINET23</b> <span>(Depositary Receipt on FABRINET Issued by INVX)</span></li>
+<li><b>FABRINET80</b> <span>(Depositary Receipt on FABRINET Issued by KTB)</span></li>
+<li><b>FANUC23</b> <span>(Depositary Receipt on FANUC Issued by INVX)</span></li>
+<li><b>FCX23</b> <span>(Depositary Receipt on FCX Issued by INVX)</span></li>
+<li><b>FERRARI80</b> <span>(Depositary Receipt on FERRARI Issued by KTB)</span></li>
+<li><b>FPTVN11</b> <span>(Depositary Receipt on FPTVN Issued by KS)</span></li>
+<li><b>FPTVN19</b> <span>(Depositary Receipt on FPTVN Issued by YUANTA)</span></li>
+<li><b>FSLR03</b> <span>(Depositary Receipt on FSLR Issued by PI)</span></li>
+<li><b>FTNT03</b> <span>(Depositary Receipt on FTNT Issued by PI)</span></li>
+<li><b>FUEVFVND01</b> <span>(Depositary Receipt on DCVFMVN DIAMOND ETF Issued by BLS)</span></li>
+<li><b>FWONK06</b> <span>(Depositary Receipt on FWONK Issued by KKPS)</span></li>
+<li><b>GAC03</b> <span>(Depositary Receipt on GAC Issued by PI)</span></li>
+<li><b>GANFENG23</b> <span>(Depositary Receipt on GANFENG Issued by INVX)</span></li>
+<li><b>GANFENG80</b> <span>(Depositary Receipt on GANFENG Issued by KTB)</span></li>
+<li><b>GASVN11</b> <span>(Depositary Receipt on GASVN Issued by KS)</span></li>
+<li><b>GDS23</b> <span>(Depositary Receipt on GDS Issued by INVX)</span></li>
+<li><b>GEELY06</b> <span>(Depositary Receipt on GEELY Issued by KKPS)</span></li>
+<li><b>GEELY80</b> <span>(Depositary Receipt on GEELY Issued by KTB)</span></li>
+<li><b>GEV23</b> <span>(Depositary Receipt on GEV Issued by INVX)</span></li>
+<li><b>GEV80</b> <span>(Depositary Receipt on GEV Issued by KTB)</span></li>
+<li><b>GFS03</b> <span>(Depositary Receipt on GFS Issued by PI)</span></li>
+<li><b>GIGA23</b> <span>(Depositary Receipt on GIGA Issued by INVX)</span></li>
+<li><b>GIGA80</b> <span>(Depositary Receipt on GIGA Issued by KTB)</span></li>
+<li><b>GLW80</b> <span>(Depositary Receipt on GLW Issued by KTB)</span></li>
+<li><b>GOLD03</b> <span>(Depositary Receipt on SPDR GOLD (HK) ETF Issued by PI)</span></li>
+<li><b>GOLD19</b> <span>(Depositary Receipt on SPDR GOLD TRUST(GSD) Issued by YUANTA)</span></li>
+<li><b>GOLDM01</b> <span>(Depositary Receipt on GOLDM ETF Issued by BLS)</span></li>
+<li><b>GOLDM23</b> <span>(Depositary Receipt on GOLDM ETF Issued by INVX)</span></li>
+<li><b>GOLDUS03</b> <span>(Depositary Receipt on SPDR GOLD (US) ETF Issued by PI)</span></li>
+<li><b>GOLDUS19</b> <span>(Depositary Receipt on SPDR GOLD (US) ETF Issued by YUANTA)</span></li>
+<li><b>GOLDUS80</b> <span>(Depositary Receipt on SPDR GOLD (US) ETF Issued by KTB)</span></li>
+<li><b>GOOG06</b> <span>(Depositary Receipt on GOOG Issued by KKPS)</span></li>
+<li><b>GOOG23</b> <span>(Depositary Receipt on GOOG Issued by INVX)</span></li>
+<li><b>GOOG80</b> <span>(Depositary Receipt on GOOG Issued by KTB)</span></li>
+<li><b>GOOGL01</b> <span>(Depositary Receipt on GOOGL Issued by BLS)</span></li>
+<li><b>GOOGL03</b> <span>(Depositary Receipt on GOOGL Issued by PI)</span></li>
+<li><b>GOOGL19</b> <span>(Depositary Receipt on GOOGL Issued by YUANTA)</span></li>
+<li><b>GRAB80</b> <span>(Depositary Receipt on GRAB Issued by KTB)</span></li>
+<li><b>GSEMI24</b> <span>(Depositary Receipt on GSEMI ETF Issued by FSS)</span></li>
+<li><b>GSUS06</b> <span>(Depositary Receipt on GSUS Issued by KKPS)</span></li>
+<li><b>HAIERS19</b> <span>(Depositary Receipt on HAIERS Issued by YUANTA)</span></li>
+<li><b>HANSOH19</b> <span>(Depositary Receipt on HANSOH Issued by YUANTA)</span></li>
+<li><b>HERMES80</b> <span>(Depositary Receipt on HERMES Issued by KTB)</span></li>
+<li><b>HIMS03</b> <span>(Depositary Receipt on HIMS Issued by PI)</span></li>
+<li><b>HITACHI24</b> <span>(Depositary Receipt on HITACHI Issued by FSS)</span></li>
+<li><b>HK01</b> <span>(Depositary Receipt on TRAHK ETF Issued by BLS)</span></li>
+<li><b>HK13</b> <span>(Depositary Receipt on TRAHK ETF Issued by KGI)</span></li>
+<li><b>HKCE01</b> <span>(Depositary Receipt on HSCEI ETF Issued by BLS)</span></li>
+<li><b>HKEX23</b> <span>(Depositary Receipt on HKEX Issued by INVX)</span></li>
+<li><b>HKTECH13</b> <span>(Depositary Receipt on HSTECH ETF Issued by KGI)</span></li>
+<li><b>HONDA19</b> <span>(Depositary Receipt on HONDA Issued by YUANTA)</span></li>
+<li><b>HOOD03</b> <span>(Depositary Receipt on HOOD Issued by PI)</span></li>
+<li><b>HOOD06</b> <span>(Depositary Receipt on HOOD Issued by KKPS)</span></li>
+<li><b>HOOD80</b> <span>(Depositary Receipt on HOOD Issued by KTB)</span></li>
+<li><b>HORIZON23</b> <span>(Depositary Receipt on HORIZON Issued by INVX)</span></li>
+<li><b>HPE80</b> <span>(Depositary Receipt on HPE Issued by KTB)</span></li>
+<li><b>HPG19</b> <span>(Depositary Receipt on HPG Issued by YUANTA)</span></li>
+<li><b>HSHD23</b> <span>(Depositary Receipt on HSHD ETF Issued by INVX)</span></li>
+<li><b>HUAHONG23</b> <span>(Depositary Receipt on HUAHONG Issued by INVX)</span></li>
+<li><b>HUAHONG80</b> <span>(Depositary Receipt on HUAHONG Issued by KTB)</span></li>
+<li><b>HYGON80</b> <span>(Depositary Receipt on HYGON Issued by KTB)</span></li>
+<li><b>IBIDEN23</b> <span>(Depositary Receipt on IBIDEN Issued by INVX)</span></li>
+<li><b>IBIDEN80</b> <span>(Depositary Receipt on IBIDEN Issued by KTB)</span></li>
+<li><b>IBM06</b> <span>(Depositary Receipt on IBM Issued by KKPS)</span></li>
+<li><b>IBM23</b> <span>(Depositary Receipt on IBM Issued by INVX)</span></li>
+<li><b>ICBC06</b> <span>(Depositary Receipt on ICBC Issued by KKPS)</span></li>
+<li><b>ICBC19</b> <span>(Depositary Receipt on ICBC Issued by YUANTA)</span></li>
+<li><b>IFLYTEK80</b> <span>(Depositary Receipt on IFLYTEK Issued by KTB)</span></li>
+<li><b>INDIA01</b> <span>(Depositary Receipt on CAM MSCIINDIA ETF Issued by BLS)</span></li>
+<li><b>INDIAESG19</b> <span>(Depositary Receipt on IS INDIA CLIMATE ETF Issued by YUANTA)</span></li>
+<li><b>INFQ03</b> <span>(Depositary Receipt on INFQ Issued by PI)</span></li>
+<li><b>INTEL01</b> <span>(Depositary Receipt on INTEL Issued by BLS)</span></li>
+<li><b>INTEL03</b> <span>(Depositary Receipt on INTEL Issued by PI)</span></li>
+<li><b>INTEL19</b> <span>(Depositary Receipt on INTEL Issued by YUANTA)</span></li>
+<li><b>INTEL23</b> <span>(Depositary Receipt on INTEL Issued by INVX)</span></li>
+<li><b>INTEL80</b> <span>(Depositary Receipt on INTEL Issued by KTB)</span></li>
+<li><b>IONQ03</b> <span>(Depositary Receipt on IONQ Issued by PI)</span></li>
+<li><b>IONQ23</b> <span>(Depositary Receipt on IONQ Issued by INVX)</span></li>
+<li><b>IQQ23</b> <span>(Depositary Receipt on IQQ ETF Issued by INVX)</span></li>
+<li><b>ISRG01</b> <span>(Depositary Receipt on ISRG Issued by BLS)</span></li>
+<li><b>ISRG06</b> <span>(Depositary Receipt on ISRG Issued by KKPS)</span></li>
+<li><b>ISRG19</b> <span>(Depositary Receipt on ISRG Issued by YUANTA)</span></li>
+<li><b>ISRG80</b> <span>(Depositary Receipt on ISRG Issued by KTB)</span></li>
+<li><b>ITOCHU19</b> <span>(Depositary Receipt on ITOCHU Issued by YUANTA)</span></li>
+<li><b>IVV23</b> <span>(Depositary Receipt on IVV ETF Issued by INVX)</span></li>
+<li><b>JAP03</b> <span>(Depositary Receipt on GLOBALX JAPAN(HK)ETF Issued by PI)</span></li>
+<li><b>JAPAN10001</b> <span>(Depositary Receipt on HS JAPAN TPX100 ETF Issued by BLS)</span></li>
+<li><b>JAPAN13</b> <span>(Depositary Receipt on CAM JAPAN HDG ETF Issued by KGI)</span></li>
+<li><b>JCI03</b> <span>(Depositary Receipt on JCI Issued by PI)</span></li>
+<li><b>JD80</b> <span>(Depositary Receipt on JD Issued by KTB)</span></li>
+<li><b>JDHEAL19</b> <span>(Depositary Receipt on JDHEAL Issued by YUANTA)</span></li>
+<li><b>JEPI19</b> <span>(Depositary Receipt on JEPI ETF Issued by YUANTA)</span></li>
+<li><b>JGRO19</b> <span>(Depositary Receipt on JGRO ETF Issued by YUANTA)</span></li>
+<li><b>JLMAG80</b> <span>(Depositary Receipt on JLMAG Issued by KTB)</span></li>
+<li><b>JNJ03</b> <span>(Depositary Receipt on JNJ Issued by PI)</span></li>
+<li><b>JOBY03</b> <span>(Depositary Receipt on JOBY Issued by PI)</span></li>
+<li><b>JPANIME24</b> <span>(Depositary Receipt on JPANIME ETF Issued by FSS)</span></li>
+<li><b>JPMUS06</b> <span>(Depositary Receipt on JPMUS Issued by KKPS)</span></li>
+<li><b>JPMUS19</b> <span>(Depositary Receipt on JPMUS Issued by YUANTA)</span></li>
+<li><b>JPROBOAI24</b> <span>(Depositary Receipt on JPROBOAI ETF Issued by FSS)</span></li>
+<li><b>JPSEMI24</b> <span>(Depositary Receipt on JPSEMI ETF Issued by FSS)</span></li>
+<li><b>JTEK19</b> <span>(Depositary Receipt on JTEK ETF Issued by YUANTA)</span></li>
+<li><b>KEYENCE23</b> <span>(Depositary Receipt on KEYENCE Issued by INVX)</span></li>
+<li><b>KINGSOFT23</b> <span>(Depositary Receipt on KINGSOFT Issued by INVX)</span></li>
+<li><b>KIOXIA23</b> <span>(Depositary Receipt on KIOXIA Issued by INVX)</span></li>
+<li><b>KIOXIA80</b> <span>(Depositary Receipt on KIOXIA Issued by KTB)</span></li>
+<li><b>KLAC01</b> <span>(Depositary Receipt on KLAC Issued by BLS)</span></li>
+<li><b>KLAC19</b> <span>(Depositary Receipt on KLAC Issued by YUANTA)</span></li>
+<li><b>KLAC23</b> <span>(Depositary Receipt on KLAC Issued by INVX)</span></li>
+<li><b>KO80</b> <span>(Depositary Receipt on KO Issued by KTB)</span></li>
+<li><b>KONAMI24</b> <span>(Depositary Receipt on KONAMI Issued by FSS)</span></li>
+<li><b>KOREA01</b> <span>(Depositary Receipt on KOREA ETF Issued by BLS)</span></li>
+<li><b>KUAISH01</b> <span>(Depositary Receipt on KUAISH Issued by BLS)</span></li>
+<li><b>KUAISH06</b> <span>(Depositary Receipt on KUAISH Issued by KKPS)</span></li>
+<li><b>KUAISH11</b> <span>(Depositary Receipt on KUAISH Issued by KS)</span></li>
+<li><b>KUAISH23</b> <span>(Depositary Receipt on KUAISH Issued by INVX)</span></li>
+<li><b>KUAISH80</b> <span>(Depositary Receipt on KUAISH Issued by KTB)</span></li>
+<li><b>LENOVO13</b> <span>(Depositary Receipt on LENOVO Issued by KGI)</span></li>
+<li><b>LITE01</b> <span>(Depositary Receipt on LITE Issued by BLS)</span></li>
+<li><b>LITE23</b> <span>(Depositary Receipt on LITE Issued by INVX)</span></li>
+<li><b>LITE80</b> <span>(Depositary Receipt on LITE Issued by KTB)</span></li>
+<li><b>LLY23</b> <span>(Depositary Receipt on LLY Issued by INVX)</span></li>
+<li><b>LLY80</b> <span>(Depositary Receipt on LLY Issued by KTB)</span></li>
+<li><b>LOREAL80</b> <span>(Depositary Receipt on LOREAL Issued by KTB)</span></li>
+<li><b>LPGOLD13</b> <span>(Depositary Receipt on LAOPU Issued by KGI)</span></li>
+<li><b>LRCX01</b> <span>(Depositary Receipt on LRCX Issued by BLS)</span></li>
+<li><b>LRCX19</b> <span>(Depositary Receipt on LRCX Issued by YUANTA)</span></li>
+<li><b>LRCX23</b> <span>(Depositary Receipt on LRCX Issued by INVX)</span></li>
+<li><b>LRCX80</b> <span>(Depositary Receipt on LRCX Issued by KTB)</span></li>
+<li><b>LULU06</b> <span>(Depositary Receipt on LULU Issued by KKPS)</span></li>
+<li><b>LUXSHARE80</b> <span>(Depositary Receipt on LUXSHARE Issued by KTB)</span></li>
+<li><b>LVMH01</b> <span>(Depositary Receipt on LVMH Issued by BLS)</span></li>
+<li><b>MA80</b> <span>(Depositary Receipt on MA Issued by KTB)</span></li>
+<li><b>MAOGEP80</b> <span>(Depositary Receipt on MAOGEP Issued by KTB)</span></li>
+<li><b>MEITUAN19</b> <span>(Depositary Receipt on MEITUAN Issued by YUANTA)</span></li>
+<li><b>MEITUAN23</b> <span>(Depositary Receipt on MEITUAN Issued by INVX)</span></li>
+<li><b>MEITUAN80</b> <span>(Depositary Receipt on MEITUAN Issued by KTB)</span></li>
+<li><b>MELI06</b> <span>(Depositary Receipt on MELI Issued by KKPS)</span></li>
+<li><b>MELI23</b> <span>(Depositary Receipt on MELI Issued by INVX)</span></li>
+<li><b>META01</b> <span>(Depositary Receipt on META Issued by BLS)</span></li>
+<li><b>META06</b> <span>(Depositary Receipt on META Issued by KKPS)</span></li>
+<li><b>META23</b> <span>(Depositary Receipt on META Issued by INVX)</span></li>
+<li><b>META80</b> <span>(Depositary Receipt on META Issued by KTB)</span></li>
+<li><b>MICRON01</b> <span>(Depositary Receipt on MICRON Issued by BLS)</span></li>
+<li><b>MICRON03</b> <span>(Depositary Receipt on MICRON Issued by PI)</span></li>
+<li><b>MICRON19</b> <span>(Depositary Receipt on MICRON Issued by YUANTA)</span></li>
+<li><b>MICRON23</b> <span>(Depositary Receipt on MICRON Issued by INVX)</span></li>
+<li><b>MICRON80</b> <span>(Depositary Receipt on MICRON Issued by KTB)</span></li>
+<li><b>MIDEA80</b> <span>(Depositary Receipt on MIDEA Issued by KTB)</span></li>
+<li><b>MITSU19</b> <span>(Depositary Receipt on MITSU Issued by YUANTA)</span></li>
+<li><b>MIXUE80</b> <span>(Depositary Receipt on MIXUE Issued by KTB)</span></li>
+<li><b>MKSI03</b> <span>(Depositary Receipt on MKSI Issued by PI)</span></li>
+<li><b>MNSO80</b> <span>(Depositary Receipt on MNSO Issued by KTB)</span></li>
+<li><b>MNST06</b> <span>(Depositary Receipt on MNST Issued by KKPS)</span></li>
+<li><b>MONTAGE80</b> <span>(Depositary Receipt on MONTAGE Issued by KTB)</span></li>
+<li><b>MOUTAI80</b> <span>(Depositary Receipt on MOUTAI Issued by KTB)</span></li>
+<li><b>MP23</b> <span>(Depositary Receipt on MP Issued by INVX)</span></li>
+<li><b>MP80</b> <span>(Depositary Receipt on MP Issued by KTB)</span></li>
+<li><b>MPWR23</b> <span>(Depositary Receipt on MPWR Issued by INVX)</span></li>
+<li><b>MRAM03</b> <span>(Depositary Receipt on MRAM Issued by PI)</span></li>
+<li><b>MRVL06</b> <span>(Depositary Receipt on MRVL Issued by KKPS)</span></li>
+<li><b>MRVL23</b> <span>(Depositary Receipt on MRVL Issued by INVX)</span></li>
+<li><b>MRVL80</b> <span>(Depositary Receipt on MRVL Issued by KTB)</span></li>
+<li><b>MS06</b> <span>(Depositary Receipt on MS Issued by KKPS)</span></li>
+<li><b>MSFT01</b> <span>(Depositary Receipt on MSFT Issued by BLS)</span></li>
+<li><b>MSFT03</b> <span>(Depositary Receipt on MSFT Issued by PI)</span></li>
+<li><b>MSFT06</b> <span>(Depositary Receipt on MSFT Issued by KKPS)</span></li>
+<li><b>MSFT19</b> <span>(Depositary Receipt on MSFT Issued by YUANTA)</span></li>
+<li><b>MSFT23</b> <span>(Depositary Receipt on MSFT Issued by INVX)</span></li>
+<li><b>MSFT80</b> <span>(Depositary Receipt on MSFT Issued by KTB)</span></li>
+<li><b>MSN11</b> <span>(Depositary Receipt on MSN Issued by KS)</span></li>
+<li><b>MSN19</b> <span>(Depositary Receipt on MSN Issued by YUANTA)</span></li>
+<li><b>MUFG19</b> <span>(Depositary Receipt on MUFG Issued by YUANTA)</span></li>
+<li><b>MUFG23</b> <span>(Depositary Receipt on MUFG Issued by INVX)</span></li>
+<li><b>MURATA23</b> <span>(Depositary Receipt on MURATA Issued by INVX)</span></li>
+<li><b>MWG11</b> <span>(Depositary Receipt on MWG Issued by KS)</span></li>
+<li><b>MWG19</b> <span>(Depositary Receipt on MWG Issued by YUANTA)</span></li>
+<li><b>NAURA23</b> <span>(Depositary Receipt on NAURA Issued by INVX)</span></li>
+<li><b>NAURA80</b> <span>(Depositary Receipt on NAURA Issued by KTB)</span></li>
+<li><b>NBIS01</b> <span>(Depositary Receipt on NBIS Issued by BLS)</span></li>
+<li><b>NBIS03</b> <span>(Depositary Receipt on NBIS Issued by PI)</span></li>
+<li><b>NBIS23</b> <span>(Depositary Receipt on NBIS Issued by INVX)</span></li>
+<li><b>NBIS80</b> <span>(Depositary Receipt on NBIS Issued by KTB)</span></li>
+<li><b>NDAQ06</b> <span>(Depositary Receipt on NDAQ Issued by KKPS)</span></li>
+<li><b>NDX01</b> <span>(Depositary Receipt on CAM NASDAQ 100 ETF Issued by BLS)</span></li>
+<li><b>NEE80</b> <span>(Depositary Receipt on NEE Issued by KTB)</span></li>
+<li><b>NEM06</b> <span>(Depositary Receipt on NEM Issued by KKPS)</span></li>
+<li><b>NEM23</b> <span>(Depositary Receipt on NEM Issued by INVX)</span></li>
+<li><b>NET03</b> <span>(Depositary Receipt on NET Issued by PI)</span></li>
+<li><b>NETEASE11</b> <span>(Depositary Receipt on NTES Issued by KS)</span></li>
+<li><b>NETEASE80</b> <span>(Depositary Receipt on NTES Issued by KTB)</span></li>
+<li><b>NFLX06</b> <span>(Depositary Receipt on NFLX Issued by KKPS)</span></li>
+<li><b>NFLX80</b> <span>(Depositary Receipt on NFLX Issued by KTB)</span></li>
+<li><b>NIKE80</b> <span>(Depositary Receipt on NIKE Issued by KTB)</span></li>
+<li><b>NIKKEI80</b> <span>(Depositary Receipt on NIKKEI ETF Issued by KTB)</span></li>
+<li><b>NINTENDO19</b> <span>(Depositary Receipt on NINTENDO Issued by YUANTA)</span></li>
+<li><b>NINTENDO23</b> <span>(Depositary Receipt on NINTENDO Issued by INVX)</span></li>
+<li><b>NONGFU80</b> <span>(Depositary Receipt on NONGFU Issued by KTB)</span></li>
+<li><b>NOV80</b> <span>(Depositary Receipt on NOVOB Issued by KTB)</span></li>
+<li><b>NOW19</b> <span>(Depositary Receipt on NOW Issued by YUANTA)</span></li>
+<li><b>NOW23</b> <span>(Depositary Receipt on NOW Issued by INVX)</span></li>
+<li><b>NVDA01</b> <span>(Depositary Receipt on NVDA Issued by BLS)</span></li>
+<li><b>NVDA03</b> <span>(Depositary Receipt on NVDA Issued by PI)</span></li>
+<li><b>NVDA06</b> <span>(Depositary Receipt on NVDA Issued by KKPS)</span></li>
+<li><b>NVDA19</b> <span>(Depositary Receipt on NVDA Issued by YUANTA)</span></li>
+<li><b>NVDA23</b> <span>(Depositary Receipt on NVDA Issued by INVX)</span></li>
+<li><b>NVDA80</b> <span>(Depositary Receipt on NVDA Issued by KTB)</span></li>
+<li><b>NVTS03</b> <span>(Depositary Receipt on NVTS Issued by PI)</span></li>
+<li><b>NVTS23</b> <span>(Depositary Receipt on NVTS Issued by INVX)</span></li>
+<li><b>OIL03</b> <span>(Depositary Receipt on S&amp;P CRUDE OIL(HK)ETF Issued by PI)</span></li>
+<li><b>OIL24</b> <span>(Depositary Receipt on S&amp;P CRUDE OIL(HK)ETF Issued by FSS)</span></li>
+<li><b>OKLO03</b> <span>(Depositary Receipt on OKLO Issued by PI)</span></li>
+<li><b>OKLO23</b> <span>(Depositary Receipt on OKLO Issued by INVX)</span></li>
+<li><b>ON23</b> <span>(Depositary Receipt on ON Issued by INVX)</span></li>
+<li><b>ONDS03</b> <span>(Depositary Receipt on ONDS Issued by PI)</span></li>
+<li><b>ONON03</b> <span>(Depositary Receipt on ONON Issued by PI)</span></li>
+<li><b>ORCL01</b> <span>(Depositary Receipt on ORCL Issued by BLS)</span></li>
+<li><b>ORCL06</b> <span>(Depositary Receipt on ORCL Issued by KKPS)</span></li>
+<li><b>ORCL19</b> <span>(Depositary Receipt on ORCL Issued by YUANTA)</span></li>
+<li><b>ORCL23</b> <span>(Depositary Receipt on ORCL Issued by INVX)</span></li>
+<li><b>ORCL80</b> <span>(Depositary Receipt on ORCL Issued by KTB)</span></li>
+<li><b>OXY03</b> <span>(Depositary Receipt on OXY Issued by PI)</span></li>
+<li><b>PANW19</b> <span>(Depositary Receipt on PANW Issued by YUANTA)</span></li>
+<li><b>PANW80</b> <span>(Depositary Receipt on PANW Issued by KTB)</span></li>
+<li><b>PEP80</b> <span>(Depositary Receipt on PEP Issued by KTB)</span></li>
+<li><b>PETROCN80</b> <span>(Depositary Receipt on PETROCN Issued by KTB)</span></li>
+<li><b>PFIZER19</b> <span>(Depositary Receipt on PFIZER Issued by YUANTA)</span></li>
+<li><b>PINGAN01</b> <span>(Depositary Receipt on PINGAN Issued by BLS)</span></li>
+<li><b>PINGAN11</b> <span>(Depositary Receipt on PINGAN Issued by KS)</span></li>
+<li><b>PINGAN80</b> <span>(Depositary Receipt on PINGAN Issued by KTB)</span></li>
+<li><b>PLAB03</b> <span>(Depositary Receipt on PLAB Issued by PI)</span></li>
+<li><b>PLTR01</b> <span>(Depositary Receipt on PLTR Issued by BLS)</span></li>
+<li><b>PLTR03</b> <span>(Depositary Receipt on PLTR Issued by PI)</span></li>
+<li><b>PLTR06</b> <span>(Depositary Receipt on PLTR Issued by KKPS)</span></li>
+<li><b>PLTR23</b> <span>(Depositary Receipt on PLTR Issued by INVX)</span></li>
+<li><b>PLTR80</b> <span>(Depositary Receipt on PLTR Issued by KTB)</span></li>
+<li><b>PNG80</b> <span>(Depositary Receipt on PNG Issued by KTB)</span></li>
+<li><b>POPMART11</b> <span>(Depositary Receipt on POPMART Issued by KS)</span></li>
+<li><b>POPMART23</b> <span>(Depositary Receipt on POPMART Issued by INVX)</span></li>
+<li><b>POPMART80</b> <span>(Depositary Receipt on POPMART Issued by KTB)</span></li>
+<li><b>PWR03</b> <span>(Depositary Receipt on PWR Issued by PI)</span></li>
+<li><b>PWR80</b> <span>(Depositary Receipt on PWR Issued by KTB)</span></li>
+<li><b>PYPL06</b> <span>(Depositary Receipt on PYPL Issued by KKPS)</span></li>
+<li><b>QBTS03</b> <span>(Depositary Receipt on QBTS Issued by PI)</span></li>
+<li><b>QCOM06</b> <span>(Depositary Receipt on QCOM Issued by KKPS)</span></li>
+<li><b>QCOM23</b> <span>(Depositary Receipt on QCOM Issued by INVX)</span></li>
+<li><b>QCOM80</b> <span>(Depositary Receipt on QCOM Issued by KTB)</span></li>
+<li><b>QQQM19</b> <span>(Depositary Receipt on INVESCO NDAQ100 ETF Issued by YUANTA)</span></li>
+<li><b>RBLX06</b> <span>(Depositary Receipt on RBLX Issued by KKPS)</span></li>
+<li><b>REMX03</b> <span>(Depositary Receipt on REMX ETF Issued by PI)</span></li>
+<li><b>RGTI03</b> <span>(Depositary Receipt on RGTI Issued by PI)</span></li>
+<li><b>RGTI23</b> <span>(Depositary Receipt on RGTI Issued by INVX)</span></li>
+<li><b>RKLB01</b> <span>(Depositary Receipt on RKLB Issued by BLS)</span></li>
+<li><b>RKLB03</b> <span>(Depositary Receipt on RKLB Issued by PI)</span></li>
+<li><b>RKLB23</b> <span>(Depositary Receipt on RKLB Issued by INVX)</span></li>
+<li><b>RKLB80</b> <span>(Depositary Receipt on RKLB Issued by KTB)</span></li>
+<li><b>SANOFI80</b> <span>(Depositary Receipt on SANOFI Issued by KTB)</span></li>
+<li><b>SANRIO23</b> <span>(Depositary Receipt on SANRIO Issued by INVX)</span></li>
+<li><b>SANRIO80</b> <span>(Depositary Receipt on SANRIO Issued by KTB)</span></li>
+<li><b>SBUX80</b> <span>(Depositary Receipt on SBUX Issued by KTB)</span></li>
+<li><b>SCHDER80</b> <span>(Depositary Receipt on SCHDER Issued by KTB)</span></li>
+<li><b>SCREEN23</b> <span>(Depositary Receipt on SCREEN Issued by INVX)</span></li>
+<li><b>SEAGATE23</b> <span>(Depositary Receipt on SEAGATE Issued by INVX)</span></li>
+<li><b>SEAGATE80</b> <span>(Depositary Receipt on SEAGATE Issued by KTB)</span></li>
+<li><b>SEMB19</b> <span>(Depositary Receipt on SEMB Issued by YUANTA)</span></li>
+<li><b>SENSE23</b> <span>(Depositary Receipt on SENSE Issued by INVX)</span></li>
+<li><b>SGX19</b> <span>(Depositary Receipt on SGX Issued by YUANTA)</span></li>
+<li><b>SHINCHEM19</b> <span>(Depositary Receipt on SHINCHEM Issued by YUANTA)</span></li>
+<li><b>SHINCHEM80</b> <span>(Depositary Receipt on SHINCHEM Issued by KTB)</span></li>
+<li><b>SHOP03</b> <span>(Depositary Receipt on SHOP Issued by PI)</span></li>
+<li><b>SHOP06</b> <span>(Depositary Receipt on SHOP Issued by KKPS)</span></li>
+<li><b>SIA19</b> <span>(Depositary Receipt on SIA Issued by YUANTA)</span></li>
+<li><b>SIL03</b> <span>(Depositary Receipt on SIL ETF Issued by PI)</span></li>
+<li><b>SINGTEL80</b> <span>(Depositary Receipt on SINGTEL Issued by KTB)</span></li>
+<li><b>SINOBIO19</b> <span>(Depositary Receipt on SINOBIO Issued by YUANTA)</span></li>
+<li><b>SMCI03</b> <span>(Depositary Receipt on SMCI Issued by PI)</span></li>
+<li><b>SMFG19</b> <span>(Depositary Receipt on SMFG Issued by YUANTA)</span></li>
+<li><b>SMIC01</b> <span>(Depositary Receipt on SMIC Issued by BLS)</span></li>
+<li><b>SMIC03</b> <span>(Depositary Receipt on SMIC Issued by PI)</span></li>
+<li><b>SMIC13</b> <span>(Depositary Receipt on SMIC Issued by KGI)</span></li>
+<li><b>SMIC23</b> <span>(Depositary Receipt on SMIC Issued by INVX)</span></li>
+<li><b>SMR03</b> <span>(Depositary Receipt on SMR Issued by PI)</span></li>
+<li><b>SMR23</b> <span>(Depositary Receipt on SMR Issued by INVX)</span></li>
+<li><b>SNDK03</b> <span>(Depositary Receipt on SNDK Issued by PI)</span></li>
+<li><b>SNDK23</b> <span>(Depositary Receipt on SNDK Issued by INVX)</span></li>
+<li><b>SNDK80</b> <span>(Depositary Receipt on SNDK Issued by KTB)</span></li>
+<li><b>SNOW06</b> <span>(Depositary Receipt on SNOW Issued by KKPS)</span></li>
+<li><b>SNOW23</b> <span>(Depositary Receipt on SNOW Issued by INVX)</span></li>
+<li><b>SOFI23</b> <span>(Depositary Receipt on SOFI Issued by INVX)</span></li>
+<li><b>SOFTBANK23</b> <span>(Depositary Receipt on SOFTBANK Issued by INVX)</span></li>
+<li><b>SOFTBANK80</b> <span>(Depositary Receipt on SOFTBANK Issued by KTB)</span></li>
+<li><b>SONY80</b> <span>(Depositary Receipt on SONY Issued by KTB)</span></li>
+<li><b>SOXX23</b> <span>(Depositary Receipt on SOXX ETF Issued by INVX)</span></li>
+<li><b>SP50001</b> <span>(Depositary Receipt on SP500HK ETF Issued by BLS)</span></li>
+<li><b>SP500US19</b> <span>(Depositary Receipt on SP500US ETF Issued by YUANTA)</span></li>
+<li><b>SP500US80</b> <span>(Depositary Receipt on SP500US ETF Issued by KTB)</span></li>
+<li><b>SPACEX01</b> <span>(Depositary Receipt on SPACEX Issued by BLS)</span></li>
+<li><b>SPACEX03</b> <span>(Depositary Receipt on SPACEX Issued by PI)</span></li>
+<li><b>SPACEX06</b> <span>(Depositary Receipt on SPACEX Issued by KKPS)</span></li>
+<li><b>SPACEX23</b> <span>(Depositary Receipt on SPACEX Issued by INVX)</span></li>
+<li><b>SPACEX80</b> <span>(Depositary Receipt on SPACEX Issued by KTB)</span></li>
+<li><b>SPBOND80</b> <span>(Depositary Receipt on SPBOND ETF Issued by KTB)</span></li>
+<li><b>SPCOM80</b> <span>(Depositary Receipt on SPCOM ETF Issued by KTB)</span></li>
+<li><b>SPENGY80</b> <span>(Depositary Receipt on SPENGY ETF Issued by KTB)</span></li>
+<li><b>SPFIN80</b> <span>(Depositary Receipt on SPFIN ETF Issued by KTB)</span></li>
+<li><b>SPHLTH80</b> <span>(Depositary Receipt on SPHLTH ETF Issued by KTB)</span></li>
+<li><b>SPOT06</b> <span>(Depositary Receipt on SPOT Issued by KKPS)</span></li>
+<li><b>SPTECH80</b> <span>(Depositary Receipt on SPTECH ETF Issued by KTB)</span></li>
+<li><b>STAR5001</b> <span>(Depositary Receipt on PREMIA STAR50 ETF Issued by BLS)</span></li>
+<li><b>STEG19</b> <span>(Depositary Receipt on STEG Issued by YUANTA)</span></li>
+<li><b>STM03</b> <span>(Depositary Receipt on STM Issued by PI)</span></li>
+<li><b>SUNGROW80</b> <span>(Depositary Receipt on SUNGROW Issued by KTB)</span></li>
+<li><b>SUNNY19</b> <span>(Depositary Receipt on SUNNY Issued by YUANTA)</span></li>
+<li><b>SUNNY80</b> <span>(Depositary Receipt on SUNNY Issued by KTB)</span></li>
+<li><b>SUSHI23</b> <span>(Depositary Receipt on SUSHI Issued by INVX)</span></li>
+<li><b>SYM03</b> <span>(Depositary Receipt on SYM Issued by PI)</span></li>
+<li><b>SYM23</b> <span>(Depositary Receipt on SYM Issued by INVX)</span></li>
+<li><b>SYNP03</b> <span>(Depositary Receipt on SYNP Issued by PI)</span></li>
+<li><b>SYNP23</b> <span>(Depositary Receipt on SYNP Issued by INVX)</span></li>
+<li><b>TAIWAN19</b> <span>(Depositary Receipt on YT TAIWAN50 ETF Issued by YUANTA)</span></li>
+<li><b>TAIWANAI13</b> <span>(Depositary Receipt on KGI TAIWAN AI 50 ETF Issued by KGI)</span></li>
+<li><b>TAIWANHD13</b> <span>(Depositary Receipt on KGI TAIWAN HD 30 ETF Issued by KGI)</span></li>
+<li><b>TEL23</b> <span>(Depositary Receipt on TEL Issued by INVX)</span></li>
+<li><b>TEL80</b> <span>(Depositary Receipt on TEL Issued by KTB)</span></li>
+<li><b>TENCENT01</b> <span>(Depositary Receipt on TENCENT Issued by BLS)</span></li>
+<li><b>TENCENT06</b> <span>(Depositary Receipt on TENCENT Issued by KKPS)</span></li>
+<li><b>TENCENT11</b> <span>(Depositary Receipt on TENCENT Issued by KS)</span></li>
+<li><b>TENCENT13</b> <span>(Depositary Receipt on TENCENT Issued by KGI)</span></li>
+<li><b>TENCENT19</b> <span>(Depositary Receipt on TENCENT Issued by YUANTA)</span></li>
+<li><b>TENCENT23</b> <span>(Depositary Receipt on TENCENT Issued by INVX)</span></li>
+<li><b>TENCENT80</b> <span>(Depositary Receipt on TENCENT Issued by KTB)</span></li>
+<li><b>TER01</b> <span>(Depositary Receipt on TER Issued by BLS)</span></li>
+<li><b>TER23</b> <span>(Depositary Receipt on TER Issued by INVX)</span></li>
+<li><b>TER80</b> <span>(Depositary Receipt on TER Issued by KTB)</span></li>
+<li><b>THAIBEV19</b> <span>(Depositary Receipt on THAIBEV Issued by YUANTA)</span></li>
+<li><b>TME23</b> <span>(Depositary Receipt on TME Issued by INVX)</span></li>
+<li><b>TONGFU23</b> <span>(Depositary Receipt on TONGFU Issued by INVX)</span></li>
+<li><b>TOYOTA80</b> <span>(Depositary Receipt on TOYOTA Issued by KTB)</span></li>
+<li><b>TRIPCOM23</b> <span>(Depositary Receipt on TRIPCOM Issued by INVX)</span></li>
+<li><b>TRIPCOM80</b> <span>(Depositary Receipt on TRIPCOM Issued by KTB)</span></li>
+<li><b>TRVUS06</b> <span>(Depositary Receipt on TRVUS Issued by KKPS)</span></li>
+<li><b>TSEMI03</b> <span>(Depositary Receipt on TSEMI Issued by PI)</span></li>
+<li><b>TSEMI23</b> <span>(Depositary Receipt on TSEMI Issued by INVX)</span></li>
+<li><b>TSEMI80</b> <span>(Depositary Receipt on TSEMI Issued by KTB)</span></li>
+<li><b>TSLA01</b> <span>(Depositary Receipt on TSLA Issued by BLS)</span></li>
+<li><b>TSLA03</b> <span>(Depositary Receipt on TSLA Issued by PI)</span></li>
+<li><b>TSLA23</b> <span>(Depositary Receipt on TSLA Issued by INVX)</span></li>
+<li><b>TSLA80</b> <span>(Depositary Receipt on TSLA Issued by KTB)</span></li>
+<li><b>TTMI80</b> <span>(Depositary Receipt on TTMI Issued by KTB)</span></li>
+<li><b>UBER06</b> <span>(Depositary Receipt on UBER Issued by KKPS)</span></li>
+<li><b>UBTECH23</b> <span>(Depositary Receipt on UBTECH Issued by INVX)</span></li>
+<li><b>UNH19</b> <span>(Depositary Receipt on UNH Issued by YUANTA)</span></li>
+<li><b>UNIQLO80</b> <span>(Depositary Receipt on UNIQLO Issued by KTB)</span></li>
+<li><b>UOB19</b> <span>(Depositary Receipt on UOB Issued by YUANTA)</span></li>
+<li><b>USAR03</b> <span>(Depositary Receipt on USAR Issued by PI)</span></li>
+<li><b>USTR24</b> <span>(Depositary Receipt on USTR ETF Issued by FSS)</span></li>
+<li><b>V3011</b> <span>(Depositary Receipt on KIM VN30 ETF Issued by KS)</span></li>
+<li><b>VCB11</b> <span>(Depositary Receipt on VCB Issued by KS)</span></li>
+<li><b>VCB19</b> <span>(Depositary Receipt on VCB Issued by YUANTA)</span></li>
+<li><b>VDIAMOND11</b> <span>(Depositary Receipt on KIM VN DIAMOND ETF Issued by KS)</span></li>
+<li><b>VENTURE19</b> <span>(Depositary Receipt on VENTURE Issued by YUANTA)</span></li>
+<li><b>VGT80</b> <span>(Depositary Receipt on VGT Issued by KTB)</span></li>
+<li><b>VHM19</b> <span>(Depositary Receipt on VHM Issued by YUANTA)</span></li>
+<li><b>VICR80</b> <span>(Depositary Receipt on VICR Issued by KTB)</span></li>
+<li><b>VISA06</b> <span>(Depositary Receipt on VISA Issued by KKPS)</span></li>
+<li><b>VISA80</b> <span>(Depositary Receipt on VISA Issued by KTB)</span></li>
+<li><b>VNFIN24</b> <span>(Depositary Receipt on VNFIN LEAD ETF Issued by FSS)</span></li>
+<li><b>VNM19</b> <span>(Depositary Receipt on VNM Issued by YUANTA)</span></li>
+<li><b>VRT01</b> <span>(Depositary Receipt on VRT Issued by BLS)</span></li>
+<li><b>VRT23</b> <span>(Depositary Receipt on VRT Issued by INVX)</span></li>
+<li><b>VRT80</b> <span>(Depositary Receipt on VRT Issued by KTB)</span></li>
+<li><b>VST03</b> <span>(Depositary Receipt on VST Issued by PI)</span></li>
+<li><b>VT03</b> <span>(Depositary Receipt on VT ETF Issued by PI)</span></li>
+<li><b>WDC03</b> <span>(Depositary Receipt on WDC Issued by PI)</span></li>
+<li><b>WMT06</b> <span>(Depositary Receipt on WMT Issued by KKPS)</span></li>
+<li><b>WMT80</b> <span>(Depositary Receipt on WMT Issued by KTB)</span></li>
+<li><b>WORLD03</b> <span>(Depositary Receipt on GLOBALX INBLU(HK)ETF Issued by PI)</span></li>
+<li><b>WORLDA01</b> <span>(Depositary Receipt on WORLDA ETF Issued by BLS)</span></li>
+<li><b>WUXI06</b> <span>(Depositary Receipt on WUXI Issued by KKPS)</span></li>
+<li><b>WUXI13</b> <span>(Depositary Receipt on WUXI Issued by KGI)</span></li>
+<li><b>WUXIAT80</b> <span>(Depositary Receipt on WUXIAT Issued by KTB)</span></li>
+<li><b>XIAOMI01</b> <span>(Depositary Receipt on XIAOMI Issued by BLS)</span></li>
+<li><b>XIAOMI11</b> <span>(Depositary Receipt on XIAOMI Issued by KS)</span></li>
+<li><b>XIAOMI13</b> <span>(Depositary Receipt on XIAOMI Issued by KGI)</span></li>
+<li><b>XIAOMI19</b> <span>(Depositary Receipt on XIAOMI Issued by YUANTA)</span></li>
+<li><b>XIAOMI23</b> <span>(Depositary Receipt on XIAOMI Issued by INVX)</span></li>
+<li><b>XIAOMI80</b> <span>(Depositary Receipt on XIAOMI Issued by KTB)</span></li>
+<li><b>XPENG03</b> <span>(Depositary Receipt on XPENG Issued by PI)</span></li>
+<li><b>YOFC23</b> <span>(Depositary Receipt on YOFC Issued by INVX)</span></li>
+<li><b>ZAI23</b> <span>(Depositary Receipt on ZAI Issued by INVX)</span></li>
+<li><b>ZIJIN13</b> <span>(Depositary Receipt on ZIJIN Issued by KGI)</span></li>
+<li><b>ZIJIN23</b> <span>(Depositary Receipt on ZIJIN Issued by INVX)</span></li>
+<li><b>ZIJIN80</b> <span>(Depositary Receipt on ZIJIN Issued by KTB)</span></li>
+<li><b>ZJINNO80</b> <span>(Depositary Receipt on ZJINNO Issued by KTB)</span></li>
+  </ol>
+</div>
+<script>
+function filter() {
+  var q = document.getElementById('q').value.toLowerCase();
+  var items = document.querySelectorAll('#list li');
+  var n = 0;
+  items.forEach(function(li) {
+    var show = li.textContent.toLowerCase().indexOf(q) !== -1;
+    li.style.display = show ? '' : 'none';
+    if (show) n++;
+  });
+  document.getElementById('count').textContent = 'แสดง ' + n + ' จาก ' + items.length + ' รายการ';
+}
+filter();
+</script>
+</body>
+</html>
+
+
+
